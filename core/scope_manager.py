@@ -69,6 +69,13 @@ def host_of(value: str) -> str:
     return value
 
 
+def _target_network(target: str):
+    """Return the network for a CIDR target (``10.0.0.0/24``), else ``None``."""
+    if "/" not in target:
+        return None
+    return ipaddress.ip_network(target, strict=False)
+
+
 @dataclass
 class ScopeEntry:
     value: str
@@ -91,6 +98,10 @@ class ScopeEntry:
 
     def _match_ip(self, target: str) -> bool:
         try:
+            net = _target_network(target)
+            if net is not None:
+                # a single-address network (x.x.x.x/32) is that IP
+                return net.num_addresses == 1 and net.network_address == ipaddress.ip_address(self.value)
             return ipaddress.ip_address(target) == ipaddress.ip_address(self.value)
         except ValueError:
             return target.lower() == self.value.lower()
@@ -98,6 +109,10 @@ class ScopeEntry:
     def _match_cidr(self, target: str) -> bool:
         try:
             net = ipaddress.ip_network(self.value, strict=False)
+            t_net = _target_network(target)
+            if t_net is not None:
+                # a network target is in scope only if it lies wholly inside
+                return t_net.version == net.version and t_net.subnet_of(net)
             return ipaddress.ip_address(target) in net
         except ValueError:
             return False
@@ -105,10 +120,13 @@ class ScopeEntry:
     def _match_range(self, target: str) -> bool:
         try:
             lo_s, hi_s = [p.strip() for p in self.value.split("-")]
-            lo, hi, t = (ipaddress.ip_address(lo_s), ipaddress.ip_address(hi_s),
-                         ipaddress.ip_address(target))
-            return lo <= t <= hi
-        except ValueError:
+            lo, hi = ipaddress.ip_address(lo_s), ipaddress.ip_address(hi_s)
+            t_net = _target_network(target)
+            if t_net is not None:
+                return (t_net.version == lo.version
+                        and lo <= t_net.network_address and t_net.broadcast_address <= hi)
+            return lo <= ipaddress.ip_address(target) <= hi
+        except (ValueError, TypeError):
             return False
 
     def _match_domain(self, target: str) -> bool:

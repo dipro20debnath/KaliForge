@@ -100,7 +100,9 @@ class Sidebar(QWidget):
             label.setObjectName("NavSection")
             nav_layout.addWidget(label)
             for key, text in items:
-                btn = QPushButton(text)
+                # "&&" renders a literal ampersand ("Vault & Notes"); a single
+                # "&" would be eaten as a keyboard-mnemonic marker.
+                btn = QPushButton(text.replace("&", "&&"))
                 btn.setObjectName("NavItem")
                 btn.setCheckable(True)
                 btn.setCursor(Qt.PointingHandCursor)

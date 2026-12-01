@@ -1,5 +1,24 @@
 # Changelog
 
+## Unreleased
+
+### Fixed
+- **HTTPS for normal users** — `core/net.py` no longer probes a hard-coded
+  `/root/.ccr/ca-bundle.crt`; on Python 3.13 that probe raised `PermissionError`
+  for every non-root user, so CVE Intelligence, EPSS/KEV, the Security Feed and
+  the Claude API all failed. Only `SSL_CERT_FILE` / `REQUESTS_CA_BUNDLE` are used
+  now, and an unreadable bundle falls back to the system store.
+- **CIDR targets in scope** — `nmap -sn 192.168.56.0/24` with `192.168.56.0/24`
+  in scope was reported out of scope (and blocked the first step of the Network
+  Audit workflow). Network targets now match when they lie wholly inside an in-scope
+  CIDR, range or single IP.
+- **AI Assistant** — the README example *"find live hosts on …"* now returns the
+  ping-sweep suggestion (the rule did not match the plural "hosts" or "live").
+- **Ampersands in labels** — "Vault & Notes", "Evidence & Labs", "Build & Run",
+  "Probe versions & dependencies" and the "Hash Identifier & Hasher" tab no longer
+  show a stray underline instead of "&".
+- **Workspaces table** — the per-row "Switch" button is no longer clipped.
+
 ## 1.4.2 — Light theme
 
 ### Added

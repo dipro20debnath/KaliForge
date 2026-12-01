@@ -25,7 +25,7 @@ class ToolkitPage(QWidget):
         layout.addWidget(title)
         tabs = QTabWidget()
         tabs.addTab(self._codec_tab(), "Encoder / Decoder")
-        tabs.addTab(self._hash_tab(), "Hash Identifier & Hasher")
+        tabs.addTab(self._hash_tab(), "Hash Identifier && Hasher")
         layout.addWidget(tabs, 1)
 
     # ---------------------------------------------------------------- codec
