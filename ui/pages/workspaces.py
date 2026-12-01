@@ -51,6 +51,9 @@ class WorkspacesPage(QWidget):
         self.table = QTableWidget(0, 5)
         self.table.setHorizontalHeaderLabels(["Active", "Name", "Client", "Findings", ""])
         self.table.horizontalHeader().setSectionResizeMode(1, QHeaderView.Stretch)
+        # the action column holds a "Switch" button + a delete button; give it
+        # room so the label is not clipped to "witc"
+        self.table.horizontalHeader().setSectionResizeMode(4, QHeaderView.ResizeToContents)
         self.table.verticalHeader().setVisible(False)
         self.table.setEditTriggers(QTableWidget.NoEditTriggers)
         self.table.cellDoubleClicked.connect(lambda r, _c: self._switch(r))

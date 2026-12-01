@@ -24,7 +24,7 @@ from tools.catalog import Catalog
 
 # -------- intent -> (tool_id, template, phrasing) rules for the offline engine
 _RULES = [
-    (r"\b(find|discover|enumerate).*(host|alive|up|active)\b",
+    (r"\b(find|discover|enumerate|list)\b.*\b(hosts?|alive|live|up|active)\b",
      "nmap", "nmap -sn {cidr}", "Ping-sweep the range to list live hosts."),
     (r"\b(port|service).*(scan|open)\b|\bscan.*port",
      "nmap", "nmap -sV -sC {target}", "Service/version scan with default scripts."),

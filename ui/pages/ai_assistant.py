@@ -100,7 +100,7 @@ class AssistantPage(QWidget):
             why.setWordWrap(True)
             card.layout().addWidget(why)
         row = QHBoxLayout()
-        run = QPushButton("Build & Run")
+        run = QPushButton("Build && Run")
         run.setObjectName("Primary")
         run.clicked.connect(lambda _=False, c=sug.command, t=sug.tool_id: self.run_command.emit(c, t))
         src = QLabel(f"source: {sug.source}")

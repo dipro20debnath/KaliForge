@@ -122,7 +122,7 @@ class ToolDetailDialog(QDialog):
             tmpl.setWordWrap(True)
             card.layout().addWidget(tmpl)
             row = QHBoxLayout()
-            build = QPushButton("Build & Run")
+            build = QPushButton("Build && Run")
             build.setObjectName("Primary")
             build.clicked.connect(lambda _=False, t=cmd["template"]: self._build_command(t))
             row.addWidget(build)

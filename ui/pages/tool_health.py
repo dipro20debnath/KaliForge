@@ -29,7 +29,7 @@ class ToolHealthPage(QWidget):
         title.setObjectName("PageTitle")
         head.addWidget(title)
         head.addStretch(1)
-        self.check_btn = QPushButton("Probe versions & dependencies")
+        self.check_btn = QPushButton("Probe versions && dependencies")
         self.check_btn.setObjectName("Primary")
         self.check_btn.clicked.connect(lambda: self.refresh(probe=True))
         head.addWidget(self.check_btn)
